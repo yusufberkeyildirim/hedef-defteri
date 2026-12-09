@@ -50,62 +50,13 @@ Uygulama **kurulum ve hesap gerektirmez**. Veriler yalnızca kullanılan tarayı
 
 ## 🏗️ Kod Yapısının Açıklaması
 
-📄 **index.html** – Sayfa iskeleti
+Proje, her dosyanın tek bir işi olacak şekilde klasörlere ayrılmıştır:
 
-📂 **css/** – Görünüm
-- `themes.css` – Kâğıt, Gece ve Sepya renkleri
-- `base.css` – Temel yazı ve sayfa ayarları
-- `components.css` – Düğme, kart ve pencereler
-- `features.css` – Özelliklere ait stiller
-- `responsive.css` – Telefon düzeni ve kompakt görünüm
-
-📂 **js/core/** – Veri ve hesaplar
-- `theme.js` – Sayfa çizilmeden önce temayı uygular
-- `storage.js` – Veriyi tarayıcıda saklar
-- `constants.js` – Kategoriler, rozetler ve sabit değerler
-- `dates.js` – Tarih yardımcıları
-- `state.js` – Uygulamanın durumu, yükleme ve kaydetme
-- `weights.js` – Görev ağırlığı ve zorluk hesabı
-- `stats.js` – Yüzde, seri, joker ve rozet hesapları
-- `tasks.js` – Görev ekleme, düzenleme, tamamlama, silme
-- `helpers.js` – Ortak yardımcılar
-
-📂 **js/features/** – Her özellik kendi dosyasında
-- `daily-line.js` – Günün cümlesi
-- `timer.js` – Zamanlayıcı ve pomodoro
-- `reminders.js` – Hatırlatıcılar
-- `calendar-export.js` – Takvime aktarma (.ics)
-- `backup.js` – JSON yedeği alma ve yükleme
-- `social.js` – Skor tahtası ve takip
-- `appearance.js` – Tema, renk ve yoğunluk seçimi
-- `steps.js` – Görev içindeki adımlar
-- `move-task.js` – Görevi başka güne taşıma
-- `repeat.js` – Tekrarlanan görevler
-- `templates.js` – Gün şablonları
-- `drag-sort.js` – Sürükleyerek sıralama
-- `timeline.js` – Zaman çizelgesi
-- `focus-mode.js` – Odak modu
-- `search.js` – Arama
-- `carry-over.js` – Dünden kalanlar ve yoğun gün uyarısı
-- `study-plan.js` – Sınav planlayıcı ve konu tekrarı
-- `day-note.js` – Gün sonu notu
-- `weight.js` – Kilo takibi
-
-📂 **js/ui/** – Ekranlar ve olaylar
-- `long-press.js` – Kısa dokunma ve basılı tutma
-- `components.js` – İlerleme şeridi ve görev kartı
-- `ribbon-tip.js` – Şerit ipucu
-- `tabs.js` – Bugün, Özet, Rozetler ve Sosyal ekranları
-- `bottom-nav.js` – Telefondaki alt çubuk ve ikonlar
-- `modals.js` – Açılan pencereler
-- `render.js` – Ekranı çizen ana fonksiyon
-- `events.js` – Düğme ve form olayları
-
-📄 **js/main.js** – Uygulamayı başlatır
-
-📂 **ekran-goruntuleri/** – README görselleri
-
-📄 **CHANGELOG.md** – Adım adım yapılan değişiklikler
+- 📂 **css/** – Temalar, düğmeler ve telefon düzeni
+- 📂 **js/core/** – Verinin saklanması ve hesaplamalar
+- 📂 **js/features/** – Zamanlayıcı, arama, sınav planlayıcı gibi özellikler
+- 📂 **js/ui/** – Ekranlar, pencereler ve düğme olayları
+- 📂 **ekran-goruntuleri/** – README görselleri
 
 Her gün `tasks:YYYY-AA-GG` anahtarıyla ayrı kaydedilir. Görevlerin süre ve zorluğa göre bir **ağırlığı** vardır; günün yüzdesi, tamamlanan ağırlığın toplam ağırlığa oranıdır.
 
