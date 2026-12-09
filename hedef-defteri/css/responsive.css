@@ -1,0 +1,56 @@
+/* ---------- alt gezinme çubuğu ---------- */
+.bottom-nav{display:none;}
+@media (max-width:699px){
+  :root{--nav-h:64px;}
+  .tabbar,.fab{display:none;}
+  .wrap{padding-top:calc(18px + env(safe-area-inset-top)); padding-bottom:calc(96px + env(safe-area-inset-bottom));}
+  .bottom-nav{display:grid; grid-template-columns:1fr 1fr 64px 1fr 1fr; align-items:center; position:fixed; left:0; right:0; bottom:0; z-index:40; height:calc(var(--nav-h) + env(safe-area-inset-bottom)); padding:0 6px env(safe-area-inset-bottom); background:var(--card); border-top:1px solid var(--line); box-shadow:0 -4px 18px rgba(0,0,0,.08);}
+  .bottom-nav button{border:none; background:none; color:var(--ink-soft); font-family:inherit; font-size:11.5px; min-height:54px; padding:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer; border-radius:12px;}
+  .bottom-nav button.active{color:var(--ink); font-weight:600;}
+  .bottom-nav button.active svg{stroke-width:2.4;}
+  .bottom-nav .plus{width:52px; height:52px; min-height:52px; margin:0 auto; border-radius:50%; background:var(--accent); color:var(--on-accent);}
+  .bottom-nav .plus svg{width:24px; height:24px; stroke-width:2.2;}
+  .toast{width:max-content;}
+  .timer-bar{flex-wrap:wrap; top:calc(8px + env(safe-area-inset-top));}
+  .tm-btns{width:100%;}
+  .tm-btns button{flex:1;}
+  .section-title .btn-row{width:100%;}
+  .section-title .btn-row .btn{padding:0 10px;}
+  .seg-ctl button{padding:0 10px;}
+  .top{flex-wrap:nowrap; align-items:center;}
+  .top h1{font-size:23px;}
+  .streak-pill{padding:9px 12px;}
+  .streak-word{display:none;}
+  .moti-text{font-size:19px;}
+  .plan-row{grid-template-columns:1fr 138px;}
+}
+
+/* ---------- kompakt yoğunluk ---------- */
+[data-density="compact"] .wrap{padding-top:calc(12px + env(safe-area-inset-top));}
+[data-density="compact"] .top{margin-bottom:10px;}
+[data-density="compact"] .top h1{font-size:22px;}
+[data-density="compact"] .moti{margin-bottom:12px;}
+[data-density="compact"] .moti-text{font-size:17px;}
+[data-density="compact"] :is(.card,.ribbon-card,.board-card,.profile-card,.badges-card,.week-card,.missed-week-card,.strip-card,.hint-card,.carry-card,.exam-card,.close-card){padding:11px 12px; margin-bottom:10px;}
+[data-density="compact"] .day-btn{min-height:54px; padding:5px 0;}
+[data-density="compact"] .day-btn .dd{font-size:15px;}
+[data-density="compact"] .ribbon{height:34px;}
+[data-density="compact"] .ribbon-head .pct{font-size:24px;}
+[data-density="compact"] .ribbon-legend{margin-top:8px; font-size:11px;}
+[data-density="compact"] .section-title{margin:14px 0 8px;}
+[data-density="compact"] .section-title h2{font-size:16px;}
+[data-density="compact"] .category-block{margin-bottom:8px;}
+[data-density="compact"] .category-head{padding:7px 12px;}
+[data-density="compact"] .task-row{padding:6px 6px 6px 12px; gap:9px;}
+[data-density="compact"] .task-row .check-btn{width:34px; height:34px;}
+[data-density="compact"] .task-title{font-size:13.5px;}
+[data-density="compact"] .task-sub{font-size:12px; margin-top:1px;}
+[data-density="compact"] .task-weight{font-size:11px; margin-top:1px;}
+[data-density="compact"] .menu-btn{height:34px;}
+[data-density="compact"] .drag-h{height:34px;}
+[data-density="compact"] .row-actions{margin-top:6px;}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important;}
+  .calc-pill .spin{animation:spin 1.6s linear infinite !important;}
+}

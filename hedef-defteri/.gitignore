@@ -1,0 +1,9 @@
+# Kişisel yedekler ve takvim çıktıları
+hedef-defteri-yedek-*.json
+hedef-defteri-plan*.ics
+
+# Sistem ve editör dosyaları
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
