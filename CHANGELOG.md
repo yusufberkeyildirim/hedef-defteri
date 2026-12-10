@@ -1,5 +1,10 @@
 # Değişiklik günlüğü
 
+- Uygulama telefonun ana ekranına kurulabiliyor.
+- İnternet yokken de açılıyor.
+- README'ye canlı uygulama bağlantısı eklendi.
+- Dosyalar eksikken boş ekran yerine uyarı gösteriliyor.
+
 ## 2.0 — 10 Aralık 2026
 
 ### 1. adım: Planlama
