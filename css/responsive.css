@@ -11,6 +11,7 @@
   .bottom-nav .plus{width:52px; height:52px; min-height:52px; margin:0 auto; border-radius:50%; background:var(--accent); color:var(--on-accent);}
   .bottom-nav .plus svg{width:24px; height:24px; stroke-width:2.2;}
   .toast{width:max-content;}
+  .notice{left:12px; right:12px; width:auto; max-width:none; top:calc(10px + env(safe-area-inset-top));}
   .timer-bar{flex-wrap:wrap; top:calc(8px + env(safe-area-inset-top));}
   .tm-btns{width:100%;}
   .tm-btns button{flex:1;}

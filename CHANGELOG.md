@@ -1,5 +1,12 @@
 # Değişiklik günlüğü
 
+## 2.2 — 10 Aralık 2026
+
+- Görevin süresi dolunca haber veren bildirim kartı eklendi.
+- Bir süre ilgilenilmeyince "Görevler ne âlemde?" diye soran hatırlatma eklendi. Sıklığı Profil'den değiştirilebilir.
+- Android'de sistem bildirimlerinin çıkmaması düzeltildi.
+- Klavye kısayolları eklendi: T bugüne döner, A aramayı açar.
+
 ## 2.1 — 10 Aralık 2026
 - Uygulama telefonun ana ekranına kurulabiliyor.
 - İnternet yokken de açılıyor.

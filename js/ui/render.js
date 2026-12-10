@@ -9,8 +9,6 @@ function render(){
   if(!state.loaded){ root.innerHTML = `<p class="muted" style="padding-top:60px;text-align:center;">Yükleniyor…</p>`; return; }
   if(!state.profile){ root.innerHTML = onboardingHTML(); bindOnboarding(); return; }
   const streak = computeStreak();
-  const stToday = dayStats(todayISO());
-  const needsNudge = state.profile.lastInteraction && (Date.now()-state.profile.lastInteraction > 6*60*60*1000) && stToday.tasks.some(t=>t.status==='pending');
   const tabs = [['today','Bugün'],['summary','Özet'],['badges','Rozetler'],['social','Sosyal']];
   const body = state.tab==='summary'? renderSummaryTab() : state.tab==='badges'? renderBadgesTab() : state.tab==='social'? renderSocialTab() : renderTodayTab();
   const toast = state.toast? `<div class="toast"><span>${escapeHTML(state.toast.text)}</span>${state.toast.action? `<button class="toast-btn" id="toast-action">${escapeHTML(state.toast.action.label)}</button>`:''}</div>` : '';
@@ -23,7 +21,6 @@ function render(){
     <div class="tabbar">${tabs.map(([k,l])=>`<button class="tab-btn ${state.tab===k?'active':''}" data-tab="${k}">${l}</button>`).join('')}</div>
     ${timerBarHTML()}
     ${state.calculating? `<div class="calc-pill"><span class="spin"></span> Ağırlık hesaplanıyor…</div>` : ''}
-    ${needsNudge? `<div class="banner"><span>Bir süredir bugünkü planını güncellemedin. Nasıl gidiyor?</span><button class="btn btn-sm" id="dismiss-banner">Tamam</button></div>` : ''}
     ${body}
     <div class="footer-note">Bildirimler bu sekme açıkken kontrol edilir; tarayıcı gerçek bir anlık bildirim (push) göndermez. Boy/kilo gibi bilgiler yalnızca bu tarayıcıda saklanır ve hiçbir zaman skor tahtasına/takip listesine yansımaz.</div>
     ${bottomNavHTML()}

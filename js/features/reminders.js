@@ -1,10 +1,7 @@
 /* ---- hatırlatıcılar ---- */
-function notifCfg(){ return Object.assign({enabled:false, dailyTime:'20:00', taskTimes:true}, (state.profile && state.profile.notif) || {}); }
-function notify(title, body){
-  const cfg = notifCfg(); let sent = false;
-  if(cfg.enabled && 'Notification' in window && Notification.permission==='granted'){
-    try{ new Notification(title, {body:body||'', tag:'hedef-defteri'}); sent = true; }catch(e){}
-  }
+function notifCfg(){ return Object.assign({enabled:false, dailyTime:'20:00', taskTimes:true, checkHours:2, overTime:true}, (state.profile && state.profile.notif) || {}); }
+async function notify(title, body){
+  const sent = await sendSystemNotice(title, body);
   if(!sent || document.visibilityState==='visible'){ showToast(title+(body?' — '+body:''), null, 5000); if(!busyUI()) render(); }
 }
 function tickReminders(){

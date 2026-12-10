@@ -37,6 +37,8 @@ Uygulama **kurulum ve hesap gerektirmez**. Veriler yalnızca kullanılan tarayı
 - "5 dakika başla", pomodoro ve serbest sayaç
 - Tam ekran **odak modu** ve günlük zaman çizelgesi
 - Biten konular için 1, 7 ve 30 gün sonrasına tekrar ekleme
+- Süre dolunca ve görevler unutulunca çıkan **hatırlatma kartı**
+- Klavye kısayolları: **T** bugün, **A** arama
 
 **📊 Takip**
 - Görevlerin günün içindeki payını gösteren ilerleme şeridi

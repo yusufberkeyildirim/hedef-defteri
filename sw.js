@@ -46,3 +46,13 @@ self.addEventListener('fetch', event => {
     }
   })());
 });
+
+/* Sistem bildirimine dokununca uygulama öne gelir */
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const pages = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (pages.length) return pages[0].focus();
+    return self.clients.openWindow('./');
+  })());
+});

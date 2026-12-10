@@ -141,7 +141,9 @@ function profileModalHTML(){
     <h3 style="font-size:16px; margin-top:24px;">Gün şablonları</h3>
     <div style="margin-top:8px;">${state.templates.length===0? '<div class="note">Henüz şablon yok. Bugün sekmesindeki “Şablonlar” düğmesinden kaydedebilirsin.</div>' : state.templates.map(t=>`<div class="sub-ed-row"><input class="tpl-n" data-key="${t.id}" aria-label="Şablon adı" value="${escapeHTML(t.name)}"/><button class="btn" data-del-tpl="${t.id}">Sil</button></div>`).join('')}</div>
     <h3 style="font-size:16px; margin-top:24px;">Hatırlatıcılar</h3>
-    <div class="check-list"><label class="chk"><input type="checkbox" id="nf-enabled" ${cfg.enabled?'checked':''}/> Bildirimleri aç</label></div>
+    <label>“Görevler ne âlemde?” diye sor</label><select id="nf-check">${[[0,'Sorma'],[1,'1 saat ilgilenmezsem'],[2,'2 saat ilgilenmezsem'],[3,'3 saat ilgilenmezsem']].map(o=>`<option value="${o[0]}" ${cfg.checkHours===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+    <div class="check-list" style="margin:8px 0 14px;"><label class="chk"><input type="checkbox" id="nf-over" ${cfg.overTime?'checked':''}/> Görevin süresi dolunca haber ver</label></div>
+    <div class="check-list"><label class="chk"><input type="checkbox" id="nf-enabled" ${cfg.enabled?'checked':''}/> Sistem bildirimlerini de aç</label></div>
     <div class="note" id="nf-status" style="margin-top:6px;">${notifStatusText()}</div>
     <label>Günlük hatırlatma saati</label><input type="time" id="nf-daily" value="${escapeHTML(cfg.dailyTime||'')}"/>
     <div class="check-list" style="margin-top:8px;"><label class="chk"><input type="checkbox" id="nf-tasks" ${cfg.taskTimes?'checked':''}/> Görevin saati gelince hatırlat</label></div>
