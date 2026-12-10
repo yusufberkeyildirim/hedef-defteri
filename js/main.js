@@ -13,3 +13,19 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
 }
 loadAll();
+/* ================= klavye kısayolları ================= */
+document.addEventListener('keydown', e => {
+  const yaziYaziyor = e.target.matches('input, textarea , select');
+  if(yaziYaziyor || anyModalOpen() || state.focus || !state.profile) return;
+  if(e.ctrlKey || e.altKey || e.metaKey) return;
+
+  if(e.key === 't'){
+    state.tab = 'today';
+    selectDay(todayISO());
+  }
+  if(e.key === 'a'){
+    e.preventDefault();
+    state.searchModal = true;
+    render();
+  }
+});

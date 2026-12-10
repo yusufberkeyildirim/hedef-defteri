@@ -1,5 +1,6 @@
 # Değişiklik günlüğü
 
+## 2.1 — 10 Aralık 2026
 - Uygulama telefonun ana ekranına kurulabiliyor.
 - İnternet yokken de açılıyor.
 - README'ye canlı uygulama bağlantısı eklendi.
