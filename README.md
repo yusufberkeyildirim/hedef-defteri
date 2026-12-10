@@ -1,5 +1,7 @@
 # 📒 Hedef Defteri
 
+<a href="https://yusufberkeyildirim.github.io/hedef-defteri/"><img src="https://img.shields.io/badge/Uygulamayı_Aç-2F6B45?style=for-the-badge" alt="Uygulamayı Aç"></a>
+
 ## 🎯 Projenin Amacı
 
 Plan yapmakta, özellikle ders çalışmayı planlamakta zorlandığım için geliştirdiğim bu proje, tarayıcıda çalışan bir **günlük plan ve görev takip uygulamasıdır**. Kullanıcılar ders, spor ve kişisel hedeflerini **planlayabilir, çalışma süresini ölçebilir ve ilerlemesini takip edebilir**.
@@ -19,7 +21,7 @@ Uygulama **kurulum ve hesap gerektirmez**. Veriler yalnızca kullanılan tarayı
 - **JavaScript** – Uygulamanın tüm mantığı (framework kullanılmadı)
 - **localStorage** – Verilerin tarayıcıda saklanması
 - **Google Fonts** – Fraunces ve IBM Plex yazı tipleri
-
+- **PWA** – Telefona kurulabilme ve internetsiz çalışma
 ---
 
 ## ✨ Özellikler
@@ -76,9 +78,13 @@ Her gün `tasks:YYYY-AA-GG` anahtarıyla ayrı kaydedilir. Görevlerin süre ve 
 
 ## ▶️ Nasıl Çalıştırılır?
 
-1. Yeşil **Code** düğmesinden **Download ZIP** ile projeyi indir ve aç.
-2. `index.html` dosyasını tarayıcıda aç.
-3. **＋** ile görev ekle. Yuvarlağa kısa dokununca görev başlar, basılı tutunca tamamlanır.
+**Tarayıcıda dene (kurulum gerekmez):** [Uygulamayı aç](https://yusufberkeyildirim.github.io/hedef-defteri/)
+
+**Bilgisayarında çalıştırmak istersen:**
+1. Yeşil **Code** düğmesinden **Download ZIP** ile indir. ZIP'e sağ tıklayıp **Tümünü ayıkla** de.
+2. Çıkan klasördeki `index.html` dosyasını aç.
+
+**İlk adım:** **＋** ile görev ekle. Yuvarlağa kısa dokununca görev başlar, basılı tutunca tamamlanır.
 
 ---
 
@@ -99,7 +105,7 @@ Adım adım değişiklikler [CHANGELOG.md](CHANGELOG.md) dosyasında. Projenin f
 - [ ] Tek satırda hızlı görev ekleme
 - [ ] Telefonda daha sade düzen
 - [ ] Kaydırarak tamamlama ve taşıma
-- [ ] Telefona kurulum ve internetsiz çalışma
+- [x] Telefona kurulum ve internetsiz çalışma
 
 ---
 
