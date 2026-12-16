@@ -16,7 +16,9 @@ function render(){
     <div class="top">
       <div><h1>Hedef Defteri</h1><div class="date muted">${escapeHTML(fmtLong(todayISO()))} · ${escapeHTML(state.profile.name||'')}</div></div>
       <div class="top-right"><button class="icon-btn" id="btn-search" aria-label="Görev ara" title="Görev ara">${ICONS.search}</button><button class="icon-btn" id="btn-look" aria-label="Görünüm ve renk" title="Görünüm ve renk">${ICONS.look}</button>
-      <div class="streak-pill" title="Art arda %100 tamamlanan gün sayısı">🔥 <b>${streak}</b> <span class="streak-word">gün seri</span></div></div>
+            ${streak===0 && activeDaysThisMonth()>0
+        ? `<div class="streak-pill" title="Bu ay en az bir görevi ilerlettiğin gün sayısı">📅 <b>${activeDaysThisMonth()}</b> <span class="streak-word">gün bu ay</span></div>`
+        : `<div class="streak-pill" title="Art arda hedefine ulaştığın gün sayısı">🔥 <b>${streak}</b> <span class="streak-word">gün seri</span></div>`}</div>
     </div>
     <div class="tabbar">${tabs.map(([k,l])=>`<button class="tab-btn ${state.tab===k?'active':''}" data-tab="${k}">${l}</button>`).join('')}</div>
     ${timerBarHTML()}

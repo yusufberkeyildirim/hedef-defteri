@@ -269,6 +269,7 @@ function bindEvents(){
       state.profile.heightCm = Number($('p-height').value)||null;
       state.profile.weightKg = Number($('p-weight').value)||null;
       state.profile.targetWeightKg = Number($('p-target').value)||null;
+            state.profile.streakGoal = Number($('p-goal').value);
       state.profile.notif = {enabled:$('nf-enabled').checked, dailyTime:$('nf-daily').value||'', taskTimes:$('nf-tasks').checked, checkHours:Number($('nf-check').value), overTime:$('nf-over').checked};
       document.querySelectorAll('.cc-name').forEach(inp=>{ const c=customCats.find(x=>x.key===inp.dataset.key); if(c && inp.value.trim()) c.label=inp.value.trim(); });
       document.querySelectorAll('.cc-color').forEach(inp=>{ const c=customCats.find(x=>x.key===inp.dataset.key); if(c) c.color=inp.value; });

@@ -77,7 +77,7 @@ function categoryBlockHTML(c, iso, tasks){
     ${tasks.map(t=>taskRowHTML(iso, t, tasks.filter(x=>!x.time).length>1)).join('')}</div>`;
 }
 function jokerControlHTML(iso, st){
-  if(!(iso<todayISO() && st.pct!==null && st.pct<100)) return '';
+  if(!(iso<todayISO() && st.pct!==null && st.pct<streakGoal())) return '';
   if(state.jokers[iso]) return `<div class="joker-row"><span class="joker-tag">🛡️ Joker kullanıldı — serin korunuyor</span><button class="link-btn" data-joker="${iso}">geri al</button></div>`;
   const remaining = JOKER_LIMIT - jokersUsedThisMonth();
   if(remaining<=0) return `<div class="joker-row faint" style="font-size:12.5px;">Bu ay joker hakkın kalmadı.</div>`;

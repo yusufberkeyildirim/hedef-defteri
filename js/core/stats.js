@@ -12,11 +12,19 @@ function dayStats(iso){
   if(tasks.length>0) pct = tasks.every(t=>t.status==='done') ? 100 : Math.min(99, Math.round(done/(total||1)*100));
   return {tasks, total, done, pct};
 }
+function streakGoal(){ return (state.profile && state.profile.streakGoal) || 100; }
+function dayCounts(iso){const p = dayStats(iso).pct; return p!==null && p>=streakGoal(); }
+  function activeDaysThisMonth(){
+    const month = todayISO().slice(0,7);
+    return Object.keys(state.tasksByDate).filter(iso => iso.startsWith(month) && iso<=todayISO() && dayStats(iso).pct>0).length;
+  }
+
 function computeStreak(){
+  
   let n=0, gap=0;
   for(let i=1;i<3650;i++){
     const iso = isoOfDaysAgo(i); const st = dayStats(iso);
-    if(st.pct===100 || state.jokers[iso]){ n++; gap=0; } else if(st.pct===null){ if(++gap>=LOAD_PAST) break; } else break;
+    if(dayCounts(iso) || state.jokers[iso]){ n++; gap=0; } else if(st.pct===null){ if(++gap>=LOAD_PAST) break; } else break;
   }
   return n;
 }
