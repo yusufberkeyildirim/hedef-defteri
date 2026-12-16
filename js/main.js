@@ -28,4 +28,9 @@ document.addEventListener('keydown', e => {
     state.searchModal = true;
     render();
   }
+  if(e.key === 'n'){
+    e.preventDefault();
+    state.pickModal = {dateIso: state.selDate};
+    render();
+  }
 });
